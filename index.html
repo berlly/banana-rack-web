@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banana-Rack — Camilan Pisang Kekinian 24 Jam</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        banana: {
+                            50: '#FEFCE8',
+                            100: '#FEF9C3',
+                            200: '#FEF08A',
+                            300: '#FDE047',
+                            400: '#FACC15',
+                            500: '#EAB308',
+                            600: '#CA8A04',
+                        },
+                        choco: {
+                            700: '#78350F',
+                            800: '#451A03',
+                            900: '#291205',
+                        },
+                        cream: '#FFFBEB',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream text-choco-900 font-sans antialiased selection:bg-banana-300 selection:text-choco-900">
+
+    <!-- 1. NAVBAR -->
+    <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-banana-200/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo Banana-Rack -->
+                <a href="#" class="flex items-center group" aria-label="Banana-Rack Beranda">
+                    <img src="img/logo.png" alt="Banana-Rack Logo"
+                         onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                         class="h-34 md:h-40 w-auto object-contain group-hover:scale-180 transition-transform">
+                    <svg viewBox="0 0 260 110" class="hidden h-12 md:h-14 w-auto group-hover:scale-105 transition-transform" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Siluet Pisang Kuning Cerah -->
+                        <path d="M52 16 C56 12, 64 12, 67 18 C71 27, 72 42, 85 55 C106 76, 152 74, 195 57 C214 49, 232 52, 240 61 C244 66, 241 73, 233 78 C184 108, 102 110, 62 74 C45 58, 46 34, 48 22 C49 19, 50 17, 52 16 Z" fill="#FDE008"/>
+                        <!-- Teks Banana-Rack -->
+                        <text x="130" y="72" text-anchor="middle" fill="#000000" font-family="'Patrick Hand', cursive, sans-serif" font-weight="700" font-size="38" letter-spacing="0.5">Banana-Rack</text>
+                    </svg>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-choco-800">
+                    <a href="#menu" class="hover:text-banana-600 transition-colors">Menu</a>
+                    <a href="#cara-beli" class="hover:text-banana-600 transition-colors">Cara Beli</a>
+                    <a href="#lokasi" class="hover:text-banana-600 transition-colors">Lokasi</a>
+                    <a href="#kemitraan" class="hover:text-banana-600 transition-colors">Kemitraan</a>
+                </nav>
+
+                <!-- CTA Button & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/6281296863301?text=Halo%20Banana-Rack,%20saya%20ingin%20tanya%20seputar%20produk%20atau%20kemitraan." target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-2 bg-choco-900 hover:bg-choco-800 text-banana-100 font-semibold text-sm px-5 py-2.5 rounded-xl shadow-sm transition-all hover:shadow-md">
+                        <i class="fa-brands fa-whatsapp text-base text-banana-400"></i>
+                        <span>Hubungi Kami</span>
+                    </a>
+                    <!-- Mobile Hamburger Button -->
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-banana-100 text-choco-900 hover:bg-banana-200 transition-colors">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-banana-200 px-4 pt-2 pb-5 space-y-2">
+            <a href="#menu" class="mobile-link block px-4 py-3 rounded-xl font-medium text-choco-900 hover:bg-banana-100">Menu Snack</a>
+            <a href="#cara-beli" class="mobile-link block px-4 py-3 rounded-xl font-medium text-choco-900 hover:bg-banana-100">Cara Beli</a>
+            <a href="#lokasi" class="mobile-link block px-4 py-3 rounded-xl font-medium text-choco-900 hover:bg-banana-100">Lokasi Mesin</a>
+            <a href="#kemitraan" class="mobile-link block px-4 py-3 rounded-xl font-medium text-choco-900 hover:bg-banana-100">Info Kemitraan</a>
+            <a href="https://wa.me/6281296863301" target="_blank" rel="noopener noreferrer"
+               class="flex items-center justify-center gap-2 w-full bg-choco-900 text-banana-100 font-semibold px-4 py-3 rounded-xl mt-2">
+                <i class="fa-brands fa-whatsapp text-banana-400"></i>
+                <span>Hubungi Kami via WhatsApp</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="relative overflow-hidden pt-10 pb-16 md:pt-16 md:pb-24">
+        <!-- Decorative Background Blobs -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-banana-300/40 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-0 -left-24 w-72 h-72 bg-banana-200/50 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Hero Text -->
+                <div class="lg:col-span-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-banana-200/80 text-choco-900 font-semibold text-xs sm:text-sm px-4 py-1.5 rounded-full mb-5">
+                        <span class="w-2 h-2 rounded-full bg-green-600 animate-pulse"></span>
+                        Tersedia 24 Jam di Vending Machine Terdekat
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-choco-900 leading-[1.15] mb-5">
+                        Ngemil Pisang &amp; Aneka Gorengan Praktis, <span class="text-banana-600 underline decoration-banana-300 decoration-4 underline-offset-4">Tinggal Tap!</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-choco-700/90 leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
+                        Laper lagi kerja atau butuh ganjelan sebelum GERD datang? <strong>Banana-Rack</strong> menghadirkan buah pisang segar dan aneka gorengan favorit seperti risoles mayo, tahu isi pedas, tempe, hingga bakwan udang melalui vending machine praktis 24 jam. Tanpa antre, bayar pakai QRIS!
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-banana-400 hover:bg-banana-500 text-choco-900 font-bold px-7 py-4 rounded-2xl shadow-md hover:shadow-lg transition-all text-base">
+                            <span>Lihat Menu Snack</span>
+                            <i class="fa-solid fa-arrow-down text-sm"></i>
+                        </a>
+                        <a href="https://wa.me/6281296863301?text=Halo%20Banana-Rack,%20saya%20mau%20pesan%20snack%20atau%20tanya%20lokasi%20mesin." target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-banana-50 text-choco-900 border-2 border-choco-900/15 font-bold px-7 py-4 rounded-2xl transition-all text-base">
+                            <i class="fa-brands fa-whatsapp text-green-600 text-xl"></i>
+                            <span>Chat WhatsApp</span>
+                        </a>
+                    </div>
+
+                    <!-- Mini Trust Badges -->
+                    <div class="mt-10 pt-6 border-t border-banana-200/80 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 text-center lg:text-left">
+                        <div>
+                            <p class="text-2xl font-extrabold text-choco-900">100%</p>
+                            <p class="text-xs text-choco-700 font-medium">Bahan-bahan Pilihan</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-extrabold text-choco-900">24/7</p>
+                            <p class="text-xs text-choco-700 font-medium">Vending Machine</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-extrabold text-choco-900">QRIS</p>
+                            <p class="text-xs text-choco-700 font-medium">Bayar Instan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Image -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-banana-100 aspect-[4/3] sm:aspect-[16/11]">
+                        <img src="img/Vanding.jpeg"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x600/FEF08A/451A03?text=Banana-Rack+Snack';"
+                             alt="Keripik Pisang Renyah Banana-Rack"
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-choco-900/60 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm p-4 rounded-2xl shadow-lg flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-banana-400 flex items-center justify-center text-choco-900 font-extrabold text-lg">
+                                   
+                                </div>
+                                <div>
+                                    <p class="font-bold text-choco-900 text-sm">Vanding Machine: Banana-Rack</p>
+                                    <p class="text-xs text-choco-700">Temukan Vanding Machine terdekatmu!</p>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. KATALOG MENU SNACK -->
+    <section id="menu" class="py-16 md:py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-banana-600 bg-banana-100 px-3 py-1 rounded-full">Katalog Camilan (Slot 0 - 9)</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-choco-900 mt-3 mb-4">Pilih Varian Favoritmu</h2>
+                <p class="text-choco-700/80 text-sm sm:text-base">
+                    Setiap kemasan dirancang pas untuk menemani aktivitasmu. Catat nomor slotnya dan temukan di rak vending machine kami!
+                </p>
+            </div>
+
+            <!-- Grid Produk (Slot 0 - 9) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- Item 1: Slot 0 & 1 -->
+                <article class="bg-cream rounded-3xl overflow-hidden border border-banana-200/80 shadow-sm hover:shadow-xl transition-all group flex flex-col">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-banana-100">
+                        <img src="img/Banana.jpg"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x450/FEF08A/451A03?text=Buah+Pisang';"
+                             alt="Buah Pisang Segar"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-3 left-3 bg-choco-900 text-banana-300 text-xs font-extrabold px-3 py-1.5 rounded-xl shadow">Slot 0 &amp; 1</span>
+                        <span class="absolute top-3 right-3 bg-banana-400 text-choco-900 text-xs font-bold px-3 py-1.5 rounded-xl shadow">Segar</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-choco-900 mb-2">Buah Pisang</h3>
+                            <p class="text-sm text-choco-700/80 leading-relaxed mb-4">
+                                Pisang segar pilihan siap santap, manis alami dan kaya energi untuk menemani harimu.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-banana-200/60">
+                            <span class="text-lg font-extrabold text-choco-900">Rp 5.000</span>
+                            <button onclick="showToast('Slot 0 & 1: Buah Pisang siap dipilih di mesin!')" class="text-xs font-bold bg-banana-200 hover:bg-banana-400 text-choco-900 px-4 py-2 rounded-xl transition-colors">
+                                Cek Slot
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Item 2: Slot 2 & 3 -->
+                <article class="bg-cream rounded-3xl overflow-hidden border border-banana-200/80 shadow-sm hover:shadow-xl transition-all group flex flex-col">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-banana-100">
+                        <img src="img/Risoles.jpg"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x450/FACC15/451A03?text=Risoles+Mayo';"
+                             alt="Risoles Mayo Telur dan Smoke Beef"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-3 left-3 bg-choco-900 text-banana-300 text-xs font-extrabold px-3 py-1.5 rounded-xl shadow">Slot 2 &amp; 3</span>
+                        <span class="absolute top-3 right-3 bg-banana-400 text-choco-900 text-xs font-bold px-3 py-1.5 rounded-xl shadow">Terlaris</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-choco-900 mb-2">Risoles Mayo</h3>
+                            <p class="text-sm text-choco-700/80 leading-relaxed mb-4">
+                                Kulit risoles renyah dengan isian telur, smoke beef gurih, dan saus mayones creamy yang lumer.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-banana-200/60">
+                            <span class="text-lg font-extrabold text-choco-900">Rp 7.000</span>
+                            <button onclick="showToast('Slot 2 & 3: Risoles Mayo siap dipilih di mesin!')" class="text-xs font-bold bg-banana-200 hover:bg-banana-400 text-choco-900 px-4 py-2 rounded-xl transition-colors">
+                                Cek Slot
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Item 3: Slot 4 & 5 -->
+                <article class="bg-cream rounded-3xl overflow-hidden border border-banana-200/80 shadow-sm hover:shadow-xl transition-all group flex flex-col">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-banana-100">
+                        <img src="img/Tahu.jpg"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x450/EF4444/FFFFFF?text=Tahu+Isi+Pedas';"
+                             alt="Tahu Isi Pedas"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-3 left-3 bg-choco-900 text-banana-300 text-xs font-extrabold px-3 py-1.5 rounded-xl shadow">Slot 4 &amp; 5</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-choco-900 mb-2">Tahu Isi Pedas</h3>
+                            <p class="text-sm text-choco-700/80 leading-relaxed mb-4">
+                                Tahu goreng renyah dengan isian sayur pedas yang mantap, pas untuk pencinta rasa pedas gurih.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-banana-200/60">
+                            <span class="text-lg font-extrabold text-choco-900">Rp 5.000</span>
+                            <button onclick="showToast('Slot 4 & 5: Tahu Isi Pedas siap dipilih di mesin!')" class="text-xs font-bold bg-banana-200 hover:bg-banana-400 text-choco-900 px-4 py-2 rounded-xl transition-colors">
+                                Cek Slot
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Item 4: Slot 5 & 6 -->
+                <article class="bg-cream rounded-3xl overflow-hidden border border-banana-200/80 shadow-sm hover:shadow-xl transition-all group flex flex-col">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-banana-100">
+                        <img src="img/Tempe.jpg"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x450/78350F/FEF08A?text=Tempe+Goreng';"
+                             alt="Tempe Goreng Gurih"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-3 left-3 bg-choco-900 text-banana-300 text-xs font-extrabold px-3 py-1.5 rounded-xl shadow">Slot 5 &amp; 6</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-choco-900 mb-2">Tempe</h3>
+                            <p class="text-sm text-choco-700/80 leading-relaxed mb-4">
+                                Tempe goreng gurih dan renyah dengan bumbu rempah pilihan, camilan klasik favorit semua kalangan.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-banana-200/60">
+                            <span class="text-lg font-extrabold text-choco-900">Rp 5.000</span>
+                            <button onclick="showToast('Slot 5 & 6: Tempe siap dipilih di mesin!')" class="text-xs font-bold bg-banana-200 hover:bg-banana-400 text-choco-900 px-4 py-2 rounded-xl transition-colors">
+                                Cek Slot
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Item 5: Slot 8 & 9 -->
+                <article class="bg-cream rounded-3xl overflow-hidden border border-banana-200/80 shadow-sm hover:shadow-xl transition-all group flex flex-col">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-banana-100">
+                        <img src="img/Bakwan.jpg"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x450/FACC15/451A03?text=Bakwan+Udang';"
+                             alt="Bakwan Udang Renyah"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-3 left-3 bg-choco-900 text-banana-300 text-xs font-extrabold px-3 py-1.5 rounded-xl shadow">Slot 8 &amp; 9</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-choco-900 mb-2">Bakwan Udang</h3>
+                            <p class="text-sm text-choco-700/80 leading-relaxed mb-4">
+                                Bakwan sayur renyah dengan topping udang utuh yang gurih, nikmat disantap kapan saja.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-banana-200/60">
+                            <span class="text-lg font-extrabold text-choco-900">Rp 5.000</span>
+                            <button onclick="showToast('Slot 8 & 9: Bakwan Udang siap dipilih di mesin!')" class="text-xs font-bold bg-banana-200 hover:bg-banana-400 text-choco-900 px-4 py-2 rounded-xl transition-colors">
+                                Cek Slot
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CARA BELI DI VENDING MACHINE -->
+    <section id="cara-beli" class="py-16 md:py-24 bg-banana-100/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-choco-800 bg-banana-300 px-3 py-1 rounded-full">Praktis & Cepat</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-choco-900 mt-3 mb-4">5 Langkah Mudah Beli di Mesin</h2>
+                <p class="text-choco-700/80 text-sm sm:text-base">
+                    Tidak perlu uang pas! Semua mesin Banana-Rack mendukung pembayaran non-tunai.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+                <!-- Langkah 1 -->
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-banana-200 text-center relative flex flex-col items-center">
+                    <div class="w-14 h-14 bg-banana-400 text-choco-900 rounded-2xl flex items-center justify-center text-xl font-extrabold mb-4 shadow-sm">
+                        <i class="fa-solid fa-hand-pointer"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-banana-600">Langkah 1</span>
+                    <h3 class="text-lg font-bold text-choco-900 mt-1 mb-2">Tekan Tombol Apapun</h3>
+                    <p class="text-xs sm:text-sm text-choco-700/80 leading-relaxed">
+                        Tekan tombol apapun pada layar atau keypad mesin untuk memulai transaksi.
+                    </p>
+                </div>
+
+                <!-- Langkah 2 -->
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-banana-200 text-center relative flex flex-col items-center">
+                    <div class="w-14 h-14 bg-choco-900 text-banana-400 rounded-2xl flex items-center justify-center text-xl font-extrabold mb-4 shadow-sm">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-banana-600">Langkah 2</span>
+                    <h3 class="text-lg font-bold text-choco-900 mt-1 mb-2">Pilih Jumlah (Pcs)</h3>
+                    <p class="text-xs sm:text-sm text-choco-700/80 leading-relaxed">
+                        Pilih berapa pcs camilan yang ingin kamu beli sesuai kebutuhan.
+                    </p>
+                </div>
+
+                <!-- Langkah 3 -->
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-banana-200 text-center relative flex flex-col items-center">
+                    <div class="w-14 h-14 bg-banana-400 text-choco-900 rounded-2xl flex items-center justify-center text-xl font-extrabold mb-4 shadow-sm">
+                        <i class="fa-solid fa-cookie-bite"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-banana-600">Langkah 3</span>
+                    <h3 class="text-lg font-bold text-choco-900 mt-1 mb-2">Pilih Snack Favorit</h3>
+                    <p class="text-xs sm:text-sm text-choco-700/80 leading-relaxed">
+                        Pilih varian snack yang mau dibeli sesuai kode yang tertera di rak mesin.
+                    </p>
+                </div>
+
+                <!-- Langkah 4 -->
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-banana-200 text-center relative flex flex-col items-center">
+                    <div class="w-14 h-14 bg-choco-900 text-banana-400 rounded-2xl flex items-center justify-center text-xl font-extrabold mb-4 shadow-sm">
+                        <i class="fa-solid fa-qrcode"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-banana-600">Langkah 4</span>
+                    <h3 class="text-lg font-bold text-choco-900 mt-1 mb-2">Scan QR & Bayar</h3>
+                    <p class="text-xs sm:text-sm text-choco-700/80 leading-relaxed">
+                        Scan kode QRIS yang muncul di layar lalu selesaikan pembayaran lewat e-wallet atau m-banking.
+                    </p>
+                </div>
+
+                <!-- Langkah 5 -->
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-banana-200 text-center relative flex flex-col items-center sm:col-span-2 lg:col-span-1">
+                    <div class="w-14 h-14 bg-banana-400 text-choco-900 rounded-2xl flex items-center justify-center text-xl font-extrabold mb-4 shadow-sm">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-banana-600">Langkah 5</span>
+                    <h3 class="text-lg font-bold text-choco-900 mt-1 mb-2">Ambil Snack-nya</h3>
+                    <p class="text-xs sm:text-sm text-choco-700/80 leading-relaxed">
+                        Pembayaran sukses! Ambil snack-nya di kotak pengambilan bagian bawah mesin.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. LOKASI MESIN & INFO KEMITRAAN -->
+    <section id="lokasi" class="py-16 md:py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-start">
+                <!-- Daftar Lokasi Mesin -->
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-banana-600 bg-banana-100 px-3 py-1 rounded-full">Lokasi Mesin</span>
+                    <h2 class="text-3xl font-extrabold text-choco-900 mt-3 mb-4">Temukan Banana-Rack Terdekat</h2>
+                    <p class="text-choco-700/80 text-sm sm:text-base mb-6">
+                        Mesin kami tersebar di area strategis yang mudah dijangkau kapan saja.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="p-5 rounded-2xl bg-cream border border-banana-200 flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-banana-400 flex items-center justify-center text-choco-900 shrink-0 mt-0.5">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-choco-900">coming soon</h3>
+                                <p class="text-xs sm:text-sm text-choco-700/80 mt-1">coming soon • Buka 24 Jam</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-cream border border-banana-200 flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-banana-400 flex items-center justify-center text-choco-900 shrink-0 mt-0.5">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-choco-900">coming soon</h3>
+                                <p class="text-xs sm:text-sm text-choco-700/80 mt-1">coming soon • Buka 06.00 - 22.00 WIB</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-cream border border-banana-200 flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-banana-400 flex items-center justify-center text-choco-900 shrink-0 mt-0.5">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-choco-900">coming soon</h3>
+                                <p class="text-xs sm:text-sm text-choco-700/80 mt-1">coming soon • Buka 05.00 - 24.00 WIB</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Kemitraan / Titip Jual -->
+                <div id="kemitraan" class="bg-choco-900 text-cream p-8 sm:p-10 rounded-3xl shadow-xl relative overflow-hidden">
+                    <div class="absolute -top-16 -right-16 w-48 h-48 bg-banana-400/20 rounded-full blur-2xl"></div>
+                    <span class="inline-block text-xs font-bold uppercase tracking-widest text-choco-900 bg-banana-400 px-3 py-1 rounded-full mb-4">
+                        Peluang Kemitraan
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
+                        Punya Lahan Strategis atau Ingin Titip Jual?
+                    </h2>
+                    <p class="text-banana-100/85 text-sm sm:text-base leading-relaxed mb-6">
+                        Kami membuka peluang kerja sama penempatan mesin vending di kantor, kampus, apartemen, maupun rumah sakit. Kami juga menerima pesanan grosir untuk acara dan reseller!
+                    </p>
+                    <ul class="space-y-3 text-sm text-banana-100 mb-8">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-check text-banana-400"></i>
+                            <span>Bagi hasil menarik & transparan setiap bulan</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-check text-banana-400"></i>
+                            <span>Perawatan & pengisian ulang stok ditangani tim kami</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-check text-banana-400"></i>
+                            <span>Hanya butuh ruang 1x1 meter & colokan listrik standar</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/6281296863301?text=Halo%20Banana-Rack,%20saya%20tertarik%20dengan%20kemitraan%20penempatan%20mesin." target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-banana-400 hover:bg-banana-300 text-choco-900 font-bold px-6 py-4 rounded-2xl transition-colors">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Ajukan Kemitraan Sekarang</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER -->
+    <footer class="bg-choco-900 text-banana-100/80 border-t border-choco-800 pt-12 pb-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-choco-800">
+                <div>
+                    <div class="inline-block bg-white/95 px-3 py-1.5 rounded-2xl mb-3 shadow-sm">
+                        <img src="img/Logo.jpeg" alt="Banana-Rack Logo"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                             class="h-20 w-auto object-contain">
+                        <svg viewBox="0 0 260 110" class="hidden h-11 w-auto" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Siluet Pisang Kuning Cerah -->
+                            <path d="M52 16 C56 12, 64 12, 67 18 C71 27, 72 42, 85 55 C106 76, 152 74, 195 57 C214 49, 232 52, 240 61 C244 66, 241 73, 233 78 C184 108, 102 110, 62 74 C45 58, 46 34, 48 22 C49 19, 50 17, 52 16 Z" fill="#FDE008"/>
+                            <!-- Teks Banana-Rack -->
+                            <text x="130" y="72" text-anchor="middle" fill="#000000" font-family="'Patrick Hand', cursive, sans-serif" font-weight="700" font-size="38" letter-spacing="0.5">Banana-Rack</text>
+                        </svg>
+                    </div>
+                    <p class="text-sm leading-relaxed text-banana-100/70">
+                        Camilan keripik pisang kekinian yang praktis, higienis, dan tersedia 24 jam melalui jaringan vending machine modern.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-3">Navigasi</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#menu" class="hover:text-banana-400 transition-colors">Menu Snack</a></li>
+                        <li><a href="#cara-beli" class="hover:text-banana-400 transition-colors">Cara Beli</a></li>
+                        <li><a href="#lokasi" class="hover:text-banana-400 transition-colors">Lokasi Mesin</a></li>
+                        <li><a href="#kemitraan" class="hover:text-banana-400 transition-colors">Kemitraan</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-3">Kontak & Sosial Media</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-banana-400"></i>
+                            <span>081296863301</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-regular fa-envelope text-banana-400"></i>
+                            <span>halo@banana-rack.biz.id</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-brands fa-instagram text-banana-400"></i>
+                            <span>@bananarack.id</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-banana-100/50">
+                &copy; 2026 Banana-Rack Indonesia. Seluruh hak cipta dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOMBOL WHATSAPP MELAYANG (FLOATING) -->
+    <a href="https://wa.me/6281296863301?text=Halo%20Banana-Rack,%20saya%20mau%20tanya%20dong!" target="_blank" rel="noopener noreferrer"
+       aria-label="Chat WhatsApp"
+       class="fixed bottom-5 right-5 z-50 bg-green-600 hover:bg-green-500 text-white w-14 h-14 rounded-full shadow-lg hover:shadow-xl flex items-center justify-center transition-transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- TOAST NOTIFICATION (Pengganti alert) -->
+    <div id="toast" class="fixed bottom-24 right-5 z-50 hidden bg-choco-900 text-banana-100 text-sm font-medium px-5 py-3 rounded-2xl shadow-xl border border-banana-400/40 transition-opacity">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- JAVASCRIPT INTERAKTIF -->
+    <script>
+        // Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Fungsi Toast Notification (Pengganti alert)
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('hidden');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
